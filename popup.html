@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-folder-tree"></i> Download Manager</h1>
+            <div class="controls">
+                <button id="refresh" title="Refresh">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button id="toggleView" title="Toggle View">
+                    <i class="fas fa-th"></i>
+                </button>
+                <select id="filter">
+                    <option value="all">All Downloads</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="year">This Year</option>
+                </select>
+                <input type="text" id="search" placeholder="Search downloads...">
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <div class="path-bar">
+                <span class="path">Downloads/</span>
+            </div>
+            <div class="view-options">
+                <span class="view-option active" data-view="list">
+                    <i class="fas fa-list"></i>
+                </span>
+                <span class="view-option" data-view="grid">
+                    <i class="fas fa-th-large"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="file-manager">
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-filter"></i> Filters</h3>
+                    <ul class="filters">
+                        <li class="active" data-filter="all">All Files</li>
+                        <li data-filter="images">Images</li>
+                        <li data-filter="documents">Documents</li>
+                        <li data-filter="videos">Videos</li>
+                        <li data-filter="audio">Audio</li>
+                        <li data-filter="archives">Archives</li>
+                        <li data-filter="other">Other</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-calendar"></i> Timeline</h3>
+                    <ul class="timeline">
+                        <li data-time="today">Today</li>
+                        <li data-time="yesterday">Yesterday</li>
+                        <li data-time="week">Last 7 days</li>
+                        <li data-time="month">Last 30 days</li>
+                        <li data-time="older">Older</li>
+                    </ul>
+                </div>
+                <div class="stats">
+                    <h3><i class="fas fa-chart-pie"></i> Statistics</h3>
+                    <div class="stat-item">
+                        <span>Total Files:</span>
+                        <span id="totalCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Total Size:</span>
+                        <span id="totalSize">0 B</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="table-header">
+                    <div class="col-name">Name</div>
+                    <div class="col-date">Date</div>
+                    <div class="col-size">Size</div>
+                    <div class="col-type">Type</div>
+                    <div class="col-actions">Actions</div>
+                </div>
+                <div id="downloadsList" class="list-view">
+                    <!-- Downloads will be populated here -->
+                </div>
+                <div id="noResults" class="no-results">
+                    <i class="fas fa-inbox"></i>
+                    <p>No downloads found</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="pagination">
+                <button id="prevPage" disabled>Previous</button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button id="nextPage" disabled>Next</button>
+            </div>
+            <div class="sort-options">
+                <label>Sort by:</label>
+                <select id="sortBy">
+                    <option value="filename">Name</option>
+                    <option value="startTime" selected>Date (Newest)</option>
+                    <option value="startTimeAsc">Date (Oldest)</option>
+                    <option value="filesize">Size (Largest)</option>
+                    <option value="filesizeAsc">Size (Smallest)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu">
+        <ul>
+            <li data-action="open"><i class="fas fa-folder-open"></i> Open</li>
+            <li data-action="show"><i class="fas fa-eye"></i> Show in Folder</li>
+            <li data-action="copy"><i class="fas fa-copy"></i> Copy Path</li>
+            <li data-action="delete"><i class="fas fa-trash"></i> Delete File</li>
+            <li data-action="remove"><i class="fas fa-times"></i> Remove from History</li>
+        </ul>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

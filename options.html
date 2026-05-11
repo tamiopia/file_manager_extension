@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Manager - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Extension Settings</h2>
+        <div class="settings">
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" id="autoRefresh">
+                    Auto-refresh downloads
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    Items per page:
+                    <input type="number" id="itemsPerPage" min="10" max="100" value="20">
+                </label>
+            </div>
+            <div class="setting-item">
+                <label>
+                    Default sort:
+                    <select id="defaultSort">
+                        <option value="startTime">Date (Newest)</option>
+                        <option value="filename">Name</option>
+                        <option value="filesize">Size</option>
+                    </select>
+                </label>
+            </div>
+            <button id="saveSettings">Save Settings</button>
+        </div>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>
